@@ -1,0 +1,1433 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><script>if(window.self!==window.top)document.documentElement.classList.add('embedded')</script><style>.embedded header{display:none}.embedded .wrap{padding-block-start:0}</style>
+<title>HFA ST Lab</title>
+<!-- the site's own font files (same as src/app/(frontend)/fonts.css): no request to another server, and the
+     same Alexandria titles as every other page. The site sends them with a year-long cache. -->
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-core-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Alexandria'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/alexandria-arabic-core-wght-normal.woff2') format('woff2'); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1 }
+@font-face { font-family: 'Alexandria'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/alexandria-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('fonts/ibm-plex-sans-arabic-arabic-core-400-normal.woff2') format('woff2'); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1 }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('fonts/ibm-plex-sans-arabic-arabic-core-600-normal.woff2') format('woff2'); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1 }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('fonts/ibm-plex-sans-arabic-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('fonts/ibm-plex-sans-arabic-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2') }
+</style>
+<script src="sims.js"></script>
+<script src="ladder.js"></script>
+<style>
+/* Layout: a PLC engineering workstation — editor beside the process mimic and watch table, the
+   same program as a live ladder diagram below, diagnostics last. Single dark look (HMI convention). */
+:root{
+  color-scheme:dark;
+  --g-0:#0A0C0F; --g-1:#11151A; --g-2:#1A2027; --line:#26303A; --mute:#7F8B97; --fg:#E4E9EE;
+  --run:#F29F0D; --on-run:#1F1003; --ib-3:#FFB547; --ib-4:#FFF4E0;
+  --ok:#3FB878; --p1:#FF3D57; --p2:#FFD43B; --p3:#7FB2FF;
+  --f-ar:"Alexandria","IBM Plex Sans Arabic",sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  /* the editor's text and its coloured copy must use the very same fonts, Arabic included,
+     or the caret drifts away from the letters it sits on */
+  --f-code:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;
+  --kw:#FFB547; --ty:#7FB2FF; --num:#E8A07A; --cm:#5E6B78; --tm:#C9A3FF;
+}
+*{box-sizing:border-box}
+html,body{background:var(--g-0);color:var(--fg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--f-body);font-size:15px;line-height:1.6;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:16px;padding-block:16px 40px;display:grid;gap:14px}
+:focus-visible{outline:2px solid var(--ib-3);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--g-1);padding:10px 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font-family:var(--f-ar);font-size:1.15rem;font-weight:700;display:block;line-height:1.2}
+.brand small{color:var(--mute);font-size:.78rem;font-family:var(--f-mono);direction:ltr;display:block;text-align:right}
+.leds{display:flex;gap:14px;font-family:var(--f-mono);font-size:.72rem;color:var(--mute);direction:ltr}
+.led{display:flex;align-items:center;gap:6px}
+.led i{width:10px;height:10px;border-radius:50%;background:#2A323B;box-shadow:inset 0 0 0 1px #3A444F}
+.led.on.run i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.led.on.stop i{background:var(--p2);box-shadow:0 0 8px var(--p2)}
+.led.on.err i{background:var(--p1);box-shadow:0 0 8px var(--p1)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar label{font-family:var(--f-mono);font-size:.72rem;color:var(--mute)}
+button,select,input{font:inherit;font-size:.88rem;color:var(--fg);background:var(--g-2);border:1px solid var(--line);padding:7px 12px;border-radius:2px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--mute)}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{max-width:100%}
+.btn-run{background:linear-gradient(165deg,#FFD88A 0%,#FEB801 38%,#F29F0D 72%,#DC850B 100%);border-color:var(--run);color:var(--on-run);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,244,214,.65)}
+.btn-run:hover{background:#FEB801;border-color:#FEB801}
+.scan{margin-inline-start:auto;font-family:var(--f-mono);font-size:.75rem;color:var(--mute);direction:ltr;display:flex;gap:14px;flex-wrap:wrap}
+.scan b{color:var(--fg);font-weight:500}
+
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);background:var(--g-1);min-width:0}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--g-2);font-size:.82rem}
+.ph .tag{font-family:var(--f-mono);font-size:.7rem;color:var(--ib-3);direction:ltr}
+.ph .acts{display:flex;flex-wrap:wrap;gap:6px}
+.ph .acts button{padding:3px 10px;font-size:.78rem}
+.dirty{font-size:.75rem;color:var(--p2)}
+
+/* editor: a transparent textarea over a coloured copy. Both share font, size, line height and
+   padding exactly; the copy never scrolls itself, it is moved with a transform, so it can never
+   stop short of the textarea at the last lines. */
+.ed{position:relative;height:540px;direction:ltr;display:grid;grid-template-columns:44px minmax(0,1fr);overflow:hidden}
+@media (max-width:600px){.ed{height:440px}}
+.gut{overflow:hidden;background:var(--g-0);border-right:1px solid var(--line);font-family:var(--f-mono);font-size:13px;line-height:21px;color:#46515C;text-align:right;user-select:none;position:relative}
+.gut>div{padding:12px 8px 12px 0;will-change:transform}
+.gut div.err{color:var(--p1);background:rgba(255,61,87,.12)}
+.code{position:relative;min-width:0;overflow:hidden}
+.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:12px 14px;font-family:var(--f-code);font-size:13px;line-height:21px;font-weight:400;font-style:normal;font-variant-ligatures:none;font-kerning:none;letter-spacing:0;word-spacing:0;tab-size:2;-moz-tab-size:2;white-space:pre;overflow-wrap:normal;word-break:normal;border:0;direction:ltr;unicode-bidi:normal;text-align:left;text-transform:none}
+.code pre{overflow:hidden;pointer-events:none;color:var(--fg);background:var(--g-1)}
+.code pre code{display:block;font:inherit;will-change:transform}
+.code textarea{overflow:auto;background:transparent;color:transparent;caret-color:var(--ib-4);resize:none;outline:none;border-radius:0}
+.code textarea::selection{background:rgba(255,181,71,.25);color:transparent}
+.t-kw{color:var(--kw)} .t-ty{color:var(--ty)} .t-num{color:var(--num)} .t-cm{color:var(--cm)} .t-tm{color:var(--tm)} .t-fb{color:#8FD6C9}
+
+/* process */
+.simbar{display:flex;align-items:center;gap:8px}
+.mimic{padding:12px;display:grid;gap:12px}
+.mimic svg{width:100%;height:auto;max-width:100%;direction:ltr}
+.mimic svg text{font-family:var(--f-mono);font-size:11px;fill:var(--mute)}
+#tl circle{fill:#1A2027;stroke:#46515C;stroke-width:2}
+.pbs{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.pb{display:grid;justify-items:center;gap:4px;font-family:var(--f-mono);font-size:.72rem;color:var(--mute);direction:ltr}
+.pb button.round{width:58px;height:58px;border-radius:50%;padding:0;border:4px solid #2A323B;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35);touch-action:none;user-select:none;background:#3A444F}
+.pb button.start{background:#1F7A4A}
+.pb button.stop{background:#B3243A}
+.pb button.down{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);filter:brightness(1.25)}
+.pb button.sw{width:40px;height:62px;border-radius:6px;padding:0;position:relative;background:#0A0C0F;border:2px solid #3A444F}
+.pb button.sw::after{content:"";position:absolute;left:5px;right:5px;height:24px;bottom:5px;background:#5E6B78;border-radius:3px;transition:bottom .12s}
+.pb button.sw[aria-pressed="true"]{border-color:var(--ok)}
+.pb button.sw[aria-pressed="true"]::after{bottom:31px;background:var(--ok)}
+.trend{direction:ltr;border:1px solid var(--line);background:var(--g-0);display:block;width:100%;height:84px}
+
+/* ladder */
+.ldwrap{overflow:auto;max-height:640px;background:var(--g-0);direction:ltr}
+.ld{display:block;font-family:var(--f-mono)}
+.ld text{font-size:11px;fill:#9FB3C8}
+.ld .nw{fill:var(--ib-3);font-size:11px} .ld .nw .cm{fill:var(--mute)}
+.ld .rail{stroke:#9FB3C8;stroke-width:3;fill:none}
+.ld .w{stroke:#46515C;stroke-width:2;fill:none}
+.ld .w.on{stroke:var(--ok);stroke-width:3}
+.ld .ct path{stroke:#9FB3C8;stroke-width:2.5;fill:none}
+.ld .ct.on path{stroke:var(--ok)}
+.ld .ct rect{fill:var(--g-1);stroke:#9FB3C8;stroke-width:1.5}
+.ld .ct.on rect{stroke:var(--ok);fill:rgba(63,184,120,.12)}
+.ld .ct.cmp text{fill:var(--fg)}
+.ld .cl path{stroke:#9FB3C8;stroke-width:2.5;fill:none}
+.ld .cl .lt{fill:var(--fg);font-weight:500}
+.ld .cl.on path{stroke:var(--ok)} .ld .cl.on .lt{fill:var(--ok)}
+.ld .fb rect{fill:var(--g-1);stroke:#9FB3C8;stroke-width:1.5}
+.ld .fb.on rect{stroke:var(--ok)}
+.ld .fbt{fill:var(--fg);font-weight:500}
+.ld .pin{fill:#C3CBD3;font-size:10px}
+.ld .live{fill:var(--ib-3);font-size:10px}
+.ld .stb{fill:var(--g-1);stroke:#46515C;stroke-dasharray:4 3}
+.ld .code{fill:#C3CBD3;font-size:11px;white-space:pre}
+.ld .rung.edit{cursor:pointer}
+.ld .rung.edit:hover .nw{text-decoration:underline}
+.ld .rung.sel .nw{fill:var(--fg)}
+.ldnote{padding:8px 12px;font-size:.8rem;color:var(--mute);border-top:1px solid var(--line)}
+.ldnote code{font-family:var(--f-mono);color:var(--ib-3);direction:ltr;unicode-bidi:isolate}
+
+/* rung builder */
+.rb{border-top:1px solid var(--line);padding:12px;display:grid;gap:10px;background:var(--g-1)}
+.rb h3{margin:0;font-size:.88rem;font-weight:600}
+.rb-rows{display:grid;gap:8px;direction:ltr}
+.rb-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border:1px dashed var(--line)}
+.rb-row>b{font-family:var(--f-mono);font-size:.7rem;color:var(--mute);min-width:36px}
+.rb-el{display:inline-flex;gap:0;align-items:stretch}
+.rb-el select{padding:5px 6px;font-family:var(--f-mono);font-size:.78rem}
+.rb-el input{width:120px;padding:5px 8px;font-family:var(--f-mono);font-size:.8rem}
+.rb-el input.wide{width:170px}
+.rb-el button,.rb-row>button{padding:4px 9px;font-size:.78rem}
+.rb-out{display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:ltr}
+.rb-out select,.rb-out input{padding:5px 8px;font-family:var(--f-mono);font-size:.8rem}
+.rb-out input{width:130px}
+.rb-prev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+@media (max-width:760px){.rb-prev{grid-template-columns:1fr}}
+.rb-prev>div{background:var(--g-0);border:1px solid var(--line);overflow:auto;min-height:60px}
+.rb-prev pre{margin:0;padding:10px;font-family:var(--f-mono);font-size:12px;line-height:19px;color:#C3CBD3;direction:ltr;text-align:left}
+.rb-acts{display:flex;flex-wrap:wrap;gap:8px}
+.rb .hint{font-size:.78rem;color:var(--mute)}
+
+/* watch */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.82rem;direction:ltr}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:.72rem;background:var(--g-2)}
+td.v{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td.v.b1{color:var(--ok)} td.v.b0{color:#5E6B78}
+td.v.click{cursor:pointer;text-decoration:underline dotted #46515C}
+td.cls{color:var(--mute);font-family:var(--f-mono);font-size:.72rem}
+td.n{font-family:var(--f-mono)}
+
+/* console + export */
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:980px){.lower{grid-template-columns:1fr}}
+.console{padding:10px 12px;font-family:var(--f-mono);font-size:.8rem;min-height:110px;max-height:200px;overflow:auto;display:grid;gap:4px;align-content:start}
+.console .e{color:#FF8A9A} .console .i{color:var(--mute)} .console .s{color:#8FD9AE}
+.console .e span,.console .i span,.console .s span{font-family:var(--f-body);direction:rtl}
+html[lang=en] .console span{direction:ltr}
+.console div{direction:ltr;text-align:left}
+.export textarea{width:100%;height:200px;background:var(--g-0);color:#C3CBD3;border:0;padding:10px 12px;font-family:var(--f-mono);font-size:12px;line-height:19px;resize:vertical;direction:ltr;white-space:pre}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.help>div{background:var(--g-1);padding:12px 14px;font-size:.85rem;color:#C3CBD3;min-width:0}
+.help b{display:block;color:var(--fg);margin-bottom:4px}
+.help code{font-family:var(--f-mono);font-size:.78rem;color:var(--ib-3);direction:ltr;unicode-bidi:isolate}
+footer{color:var(--mute);font-size:.78rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E4E9EE" stroke-width="7"><circle cx="60" cy="60" r="44"/><path d="M41 26v27M63 26v27M41 39.5h36M63 29h18"/><path d="M44 98L60 66L76 98M50.5 85h19"/></g><path d="M16 60h88" stroke="#FEB801" stroke-width="7"/></svg>
+      <div><b>مختبر ST</b><small>IEC 61131-3 · ST + LADDER</small></div>
+    </div>
+    <div class="leds" aria-live="polite">
+      <span class="led run" id="ledRun"><i></i>RUN</span>
+      <span class="led stop on" id="ledStop"><i></i>STOP</span>
+      <span class="led err" id="ledErr"><i></i>ERR</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <label for="sim">PROCESS</label>
+    <select id="sim"></select>
+    <label for="ex">EXAMPLE</label>
+    <select id="ex"></select>
+    <button class="btn-run" id="bRun" type="button">تحميل وتشغيل</button>
+    <button id="bStop" type="button" disabled>إيقاف</button>
+    <button id="bStep" type="button">دورة واحدة</button>
+    <button id="bReset" type="button">إعادة ضبط العملية</button>
+    <button id="bShare" type="button" title="انسخ رابطاً يفتح هذا البرنامج كما هو">مشاركة الكود</button>
+    <div class="scan"><span>SCAN <b id="sN">0</b></span><span>CYCLE <b>50 ms</b></span><span>EXEC <b id="sT">0.00</b> ms</span></div>
+  </div>
+
+  <div class="main">
+    <div class="panel">
+      <div class="ph"><span>البرنامج <span class="dirty" id="dirty" hidden>· تم التعديل، اضغط تحميل لتطبيقه</span></span><span class="tag">PROGRAM.st</span></div>
+      <div class="ed">
+        <div class="gut" aria-hidden="true"><div id="gut"></div></div>
+        <div class="code">
+          <pre aria-hidden="true"><code id="hl"></code></pre>
+          <textarea id="src" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="محرر Structured Text"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="panel">
+        <div class="ph"><span id="simName">العملية الافتراضية</span><span class="tag" id="simTag">P&amp;ID</span></div>
+        <div class="mimic">
+          <div id="mimic" role="img"></div>
+          <div class="pbs" id="pbs"></div>
+          <canvas class="trend" id="trend" width="600" height="120" aria-label="منحنى العملية"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><span>جدول المراقبة · اضغط قيمة BOOL لفرضها</span><span class="tag">WATCH</span></div>
+        <div class="tbl"><table><thead><tr><th>NAME</th><th>TYPE</th><th>CLASS</th><th>VALUE</th></tr></thead><tbody id="watch"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="ldPanel">
+    <div class="ph">
+      <span>نفس البرنامج بلغة السلّم (Ladder) · يتحدث مباشرة أثناء التشغيل</span>
+      <span class="acts"><button id="bAddRung" type="button">+ سطر Ladder</button><button id="bNewLd" type="button">برنامج Ladder جديد</button><span class="tag">LD · IEC 61131-3</span></span>
+    </div>
+    <div class="ldwrap" id="ld"></div>
+    <div class="rb" id="rb" hidden>
+      <h3 id="rbTitle">سطر جديد</h3>
+      <div class="hint">التماسات في الصف الواحد على التوالي (AND)، والصفوف على التوازي (OR). اكتب اسم المتغير أو مقارنة مثل <code>Level &gt; 50.0</code>.</div>
+      <div class="rb-rows" id="rbRows"></div>
+      <div><button id="rbAddRow" type="button">+ فرع على التوازي (OR)</button></div>
+      <div class="rb-out">
+        <b class="mono" style="font-size:.72rem;color:var(--mute)">OUTPUT</b>
+        <select id="rbOutT" aria-label="نوع المخرج">
+          <option value="coil">( ) Coil</option><option value="ncoil">(/) Negated coil</option><option value="set">(S) Set</option><option value="reset">(R) Reset</option>
+          <option value="TON">TON</option><option value="TOF">TOF</option><option value="TP">TP</option><option value="CTU">CTU</option><option value="CTD">CTD</option><option value="R_TRIG">R_TRIG</option><option value="F_TRIG">F_TRIG</option>
+        </select>
+        <input id="rbOutTag" list="tags" aria-label="اسم المخرج" placeholder="Pump">
+        <input id="rbP1" aria-label="PT / PV" placeholder="T#2s">
+        <input id="rbP2" list="tags" aria-label="R / LD" placeholder="R">
+      </div>
+      <div class="rb-prev"><div id="rbLd"></div><div><pre id="rbST"></pre></div></div>
+      <div class="rb-acts"><button class="btn-run" id="rbSave" type="button">أضف السطر إلى البرنامج</button><button id="rbDel" type="button" hidden>احذف هذا السطر</button><button id="rbCancel" type="button">إلغاء</button></div>
+    </div>
+    <div class="ldnote">كل كود ST يظهر هنا كـ Ladder تلقائياً، وكل سطر تبنيه هنا يُكتب ST في المحرر. يتحوّل للسلّم: <code>:=</code> المنطقي، <code>IF … THEN X := TRUE/FALSE</code>، المقارنات، <code>TON TOF TP CTU CTD R_TRIG F_TRIG SR RS</code>، والحسابات كصندوق CALC. الحلقات <code>FOR WHILE</code> واستدعاء كتلة داخل <code>IF</code> أو <code>CASE</code> تبقى صندوق ST. اضغط على أي سطر بسيط لتعديله.</div>
+    <datalist id="tags"></datalist>
+  </div>
+
+  <div class="lower">
+    <div class="panel">
+      <div class="ph"><span>التشخيص</span><span class="tag">DIAGNOSTICS</span></div>
+      <div class="console" id="con" aria-live="polite"></div>
+    </div>
+    <div class="panel export">
+      <div class="ph"><span>تصدير إلى Siemens TIA Portal (SCL)</span><button id="bCopy" type="button" style="padding:3px 10px;font-size:.78rem">نسخ</button></div>
+      <textarea id="scl" readonly aria-label="كود SCL المصدّر"></textarea>
+    </div>
+  </div>
+
+  <div class="help">
+    <div><b>ربط الإدخال والإخراج</b><span id="ioHelp"></span></div>
+    <div><b>المدعوم</b><code>IF / ELSIF / CASE / FOR / WHILE</code>، <code>AND OR XOR NOT MOD</code>، والأنواع <code>BOOL INT REAL TIME</code>.</div>
+    <div><b>كتل الوظائف</b><code>TON TOF TP R_TRIG F_TRIG CTU CTD SR RS</code> بسلوك IEC 61131-3. والدوال <code>ABS MIN MAX LIMIT SQRT</code>.</div>
+    <div><b>دورة المسح</b>كل 50ms: قراءة المداخل، ثم تنفيذ البرنامج من الأعلى للأسفل، ثم كتابة المخارج. نفس منطق أي PLC حقيقي.</div>
+  </div>
+
+  <footer><span>مختبر PLC من موقع حسين فاضل العلي</span><span class="mono">HFA-01 · WS-610</span></footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+/* =================== LANGUAGE =================== */
+/* The lab is embedded in both the Arabic and English site (?lang=en), and a lesson can hand it
+   a program to load (#code=…, kept in the fragment so nothing is sent to the server). */
+const Q = new URLSearchParams(location.search);
+const LANG = (Q.get('lang') === 'en' || (!Q.get('lang') && document.documentElement.lang === 'en')) ? 'en' : 'ar';
+const M = (ar, en) => (LANG === 'en' ? en : ar);
+/* a program written once with {{arabic||english}} comments, read in the page's language */
+const L = code => code.replace(/\{\{([^|]*?)\|\|([^}]*?)\}\}/g, (_, ar, en) => LANG === 'en' ? en : ar);
+/* Static labels in the markup, swapped once on an English page. */
+const UI = {
+  'مختبر ST': 'ST Lab',
+  'تحميل وتشغيل': 'Download & run',
+  'إيقاف': 'Stop',
+  'دورة واحدة': 'One scan',
+  'إعادة ضبط العملية': 'Reset process',
+  'مشاركة الكود': 'Share code',
+  'انسخ رابطاً يفتح هذا البرنامج كما هو': 'Copy a link that opens this exact program',
+  'البرنامج': 'Program',
+  '· تم التعديل، اضغط تحميل لتطبيقه': '· edited, press download to apply',
+  'العملية الافتراضية': 'Virtual process',
+  'جدول المراقبة · اضغط قيمة BOOL لفرضها': 'Watch table · tap a BOOL value to force it',
+  'التشخيص': 'Diagnostics',
+  'تصدير إلى Siemens TIA Portal (SCL)': 'Export to Siemens TIA Portal (SCL)',
+  'نسخ': 'Copy',
+  'ربط الإدخال والإخراج': 'Wiring inputs and outputs',
+  'المدعوم': 'Supported',
+  'كتل الوظائف': 'Function blocks',
+  'دورة المسح': 'The scan cycle',
+  'مختبر PLC من موقع حسين فاضل العلي': 'A PLC lab from Hussein Fadhel Al-Ali\'s site',
+  'محرر Structured Text': 'Structured Text editor',
+  'منحنى العملية': 'process trend',
+  'كود SCL المصدّر': 'exported SCL code',
+  '، والأنواع ': ', and the types ',
+  '،': ',',
+  ' بسلوك IEC 61131-3. والدوال ': ' with IEC 61131-3 behaviour. Functions: ',
+  'كل 50ms: قراءة المداخل، ثم تنفيذ البرنامج من الأعلى للأسفل، ثم كتابة المخارج. نفس منطق أي PLC حقيقي.':
+    'Every 50 ms: read the inputs, run the program top to bottom, write the outputs. Exactly what a real PLC does.',
+  'نفس البرنامج بلغة السلّم (Ladder) · يتحدث مباشرة أثناء التشغيل': 'The same program in Ladder (LD) · live while it runs',
+  '+ سطر Ladder': '+ Ladder rung',
+  'برنامج Ladder جديد': 'New ladder program',
+  'سطر جديد': 'New rung',
+  'التماسات في الصف الواحد على التوالي (AND)، والصفوف على التوازي (OR). اكتب اسم المتغير أو مقارنة مثل ': 'Contacts in one row are in series (AND); rows are in parallel (OR). Type a variable name, or a comparison such as ',
+  '.': '.',
+  '+ فرع على التوازي (OR)': '+ Parallel branch (OR)',
+  'نوع المخرج': 'output type',
+  'اسم المخرج': 'output name',
+  'أضف السطر إلى البرنامج': 'Add the rung to the program',
+  'احذف هذا السطر': 'Delete this rung',
+  'إلغاء': 'Cancel',
+  'كل كود ST يظهر هنا كـ Ladder تلقائياً، وكل سطر تبنيه هنا يُكتب ST في المحرر. يتحوّل للسلّم: ': 'Any ST you write appears here as ladder, and any rung you build here is written into the editor as ST. Converted to ladder: Boolean ',
+  ' المنطقي، ': ', ',
+  '، المقارنات، ': ', comparisons, ',
+  '، والحسابات كصندوق CALC. الحلقات ': ', and calculations as a CALC box. Loops (',
+  ' واستدعاء كتلة داخل ': ') and a block called inside ',
+  ' أو ': ' or ',
+  ' تبقى صندوق ST. اضغط على أي سطر بسيط لتعديله.': ' stay as an ST box. Click any simple rung to edit it.',
+};
+if (LANG === 'en') {
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) texts.push(n);
+  for (const n of texts) { const k = n.nodeValue.trim(); const t = UI[k] ?? UI[n.nodeValue]; if (t !== undefined && k) n.nodeValue = n.nodeValue.replace(k, t); else if (t !== undefined) n.nodeValue = t; }
+  for (const el of document.querySelectorAll('[aria-label],[title]')) {
+    for (const a of ['aria-label', 'title']) { const v = el.getAttribute(a); if (v && UI[v.trim()]) el.setAttribute(a, UI[v.trim()]); }
+  }
+}
+/* A program handed over by a lesson, or by a shared link (#code=… on the workshop page that
+   embeds the lab), wins over whatever was last edited here. */
+const codeIn = hash => {
+  const m = /[#&]code=([^&]*)/.exec(hash || '');
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return null; }
+};
+const HANDED = (() => {
+  const own = codeIn(location.hash);
+  if (own) return own;
+  try { return window.top !== window.self ? codeIn(window.top.location.hash) : null; } catch { return null; }
+})();
+/* =================== EXAMPLES =================== */
+/* One or two per process, each written once with comments in both languages. */
+const EXAMPLES = [
+{sim:'tank', name:['خزان: تشغيل ذاتي الإمساك + إنذار', 'Tank: seal-in start with a high alarm'], code:`PROGRAM TankControl
+VAR_INPUT
+  Start : BOOL;   (* {{زر تشغيل NO||start push button, NO}} *)
+  Stop  : BOOL;   (* {{زر إيقاف||stop push button}} *)
+  Level : REAL;   (* {{مستوى الخزان % من LT-101||tank level in % from LT-101}} *)
+END_VAR
+VAR_OUTPUT
+  Pump  : BOOL;   (* {{مضخة P-101||pump P-101}} *)
+  Valve : BOOL;   (* {{صمام تفريغ XV-102||drain valve XV-102}} *)
+  HiAlm : BOOL;   (* {{إنذار مستوى عالٍ||high level alarm}} *)
+END_VAR
+VAR
+  HiTmr : TON;
+END_VAR
+
+(* {{تشغيل ذاتي الإمساك مع حماية من الفيضان||Seal-in start with overflow protection}} *)
+Pump := (Start OR Pump) AND NOT Stop AND Level < 95.0;
+
+(* {{التفريغ فوق 60% عندما تتوقف المضخة||Drain above 60% while the pump is off}} *)
+Valve := NOT Pump AND Level > 60.0;
+
+(* {{إنذار بتأخير ثانيتين ضد الاهتزاز||Alarm delayed 2 s against chatter}} *)
+HiTmr(IN := Level > 85.0, PT := T#2s);
+HiAlm := HiTmr.Q;
+
+END_PROGRAM`},
+{sim:'tank', name:['خزان: آلة حالات تعبئة وانتظار وتفريغ', 'Tank: fill, hold, drain state machine'], code:`PROGRAM FillCycle
+VAR_INPUT
+  Start : BOOL;
+  Stop  : BOOL;
+  Level : REAL;
+END_VAR
+VAR_OUTPUT
+  Pump  : BOOL;
+  Valve : BOOL;
+  Lamp  : BOOL;
+END_VAR
+VAR
+  State : INT := 0;   (* {{0 خامل، 1 تعبئة، 2 انتظار، 3 تفريغ||0 idle, 1 fill, 2 hold, 3 drain}} *)
+  Dwell : TON;
+END_VAR
+
+(* {{الانتظار 3 ثوانٍ في الحالة 2 فقط||Hold for 3 s, in state 2 only}} *)
+Dwell(IN := State = 2, PT := T#3s);
+
+CASE State OF
+  0: IF Start THEN State := 1; END_IF;
+  1: IF Level >= 80.0 THEN State := 2; END_IF;
+  2: IF Dwell.Q THEN State := 3; END_IF;
+  3: IF Level <= 10.0 THEN State := 0; END_IF;
+END_CASE;
+
+IF Stop THEN State := 0; END_IF;
+
+(* {{المخارج من الحالة: سطر لكل مخرج||Outputs from the state: one line per output}} *)
+Pump := State = 1;
+Valve := State = 3;
+Lamp := State <> 0;
+
+END_PROGRAM`},
+{sim:'motor', name:['محرك: تشغيل نجمة/دلتا مع حماية', 'Motor: star-delta start with protection'], code:`PROGRAM StarDelta
+VAR_INPUT
+  Start : BOOL;
+  Stop  : BOOL;
+  Trip  : BOOL;   (* {{مرحّل الحمل الزائد فصل||overload relay has tripped}} *)
+END_VAR
+VAR_OUTPUT
+  KMain  : BOOL;  (* {{الكونتاكتور الرئيسي||main contactor}} *)
+  KStar  : BOOL;  (* {{كونتاكتور النجمة||star contactor}} *)
+  KDelta : BOOL;  (* {{كونتاكتور الدلتا||delta contactor}} *)
+  Fault  : BOOL;
+END_VAR
+VAR
+  Run     : BOOL;
+  StarTmr : TON;
+END_VAR
+
+(* {{1. ذاتي الإمساك: START يشغّل وSTOP أو الحمل الزائد يوقف||1. Seal-in: START runs it, STOP or an overload stops it}} *)
+Run := (Start OR Run) AND NOT Stop AND NOT Trip;
+
+(* {{2. خمس ثوانٍ على النجمة لتقليل تيار البدء||2. Five seconds in star to cut the starting current}} *)
+StarTmr(IN := Run, PT := T#5s);
+
+(* {{3. حماية متبادلة: النجمة والدلتا لا يعملان معاً أبداً||3. Interlock: star and delta are never on together}} *)
+KMain := Run;
+KStar := Run AND NOT StarTmr.Q AND NOT KDelta;
+KDelta := Run AND StarTmr.Q AND NOT KStar;
+Fault := Trip;
+
+END_PROGRAM`},
+{sim:'traffic', name:['إشارة مرور بزر مشاة', 'Traffic light with a pedestrian button'], code:`PROGRAM Crossing
+VAR_INPUT
+  PedBtn : BOOL;
+  Night  : BOOL;
+END_VAR
+VAR_OUTPUT
+  Red   : BOOL;
+  Amber : BOOL;
+  Green : BOOL;
+  Walk  : BOOL;
+END_VAR
+VAR
+  Step   : INT := 0;   (* {{0 أخضر، 1 أصفر، 2 أحمر وعبور، 3 أحمر فقط||0 green, 1 amber, 2 red + walk, 3 red only}} *)
+  Ask    : BOOL;       (* {{أحد المشاة ينتظر||a pedestrian is waiting}} *)
+  StepT  : TON;
+  Blink  : TON;
+  Flash  : BOOL;
+END_VAR
+
+IF PedBtn THEN Ask := TRUE; END_IF;
+
+(* {{مؤقت واحد يقيس زمن كل خطوة ثم يعاد بتغيير الخطوة||One timer measures each step and restarts when the step changes}} *)
+StepT(IN := Step <> 0, PT := T#4s);
+CASE Step OF
+  0: IF Ask AND NOT Night THEN Step := 1; END_IF;
+  1: IF StepT.Q THEN Step := 2; StepT(IN := FALSE); END_IF;
+  2: Ask := FALSE;
+     IF StepT.Q THEN Step := 3; StepT(IN := FALSE); END_IF;
+  3: IF StepT.Q THEN Step := 0; END_IF;
+END_CASE;
+
+(* {{وضع الليل: أصفر وامض||Night mode: flashing amber}} *)
+Blink(IN := NOT Blink.Q, PT := T#600ms);
+IF Blink.Q THEN Flash := NOT Flash; END_IF;
+
+Green := Step = 0 AND NOT Night;
+Amber := (Step = 1 AND NOT Night) OR (Night AND Flash);
+Red := Step >= 2 AND NOT Night;
+Walk := Step = 2 AND NOT Night;
+
+END_PROGRAM`},
+{sim:'conveyor', name:['سير ناقل: رفض الصناديق الطويلة', 'Conveyor: reject the tall boxes'], code:`PROGRAM Sorter
+VAR_INPUT
+  Start : BOOL;
+  Stop  : BOOL;
+  PE    : BOOL;   (* {{حساس ضوئي: صندوق تحت المكبس||photo-eye: a box is under the pusher}} *)
+  Tall  : BOOL;   (* {{حساس الارتفاع: الصندوق طويل||height sensor: the box is tall}} *)
+END_VAR
+VAR_OUTPUT
+  Belt   : BOOL;
+  Pusher : BOOL;
+  Lamp   : BOOL;
+END_VAR
+VAR
+  PushT  : TP;
+  Seen   : R_TRIG;
+  Count  : CTU;
+END_VAR
+
+Belt := (Start OR Belt) AND NOT Stop;
+
+(* {{صندوق طويل يصل: نبضة دفع 0.6 ثانية||A tall box arrives: a 0.6 s push}} *)
+Seen(CLK := PE AND Tall);
+PushT(IN := Seen.Q, PT := T#600ms);
+Pusher := PushT.Q;
+
+(* {{المصباح بعد رفض 5 صناديق||Lamp after 5 rejects}} *)
+Count(CU := Seen.Q, R := Start, PV := 5);
+Lamp := Count.Q;
+
+END_PROGRAM`},
+{sim:'door', name:['باب رافع: فتح وإغلاق بأمان', 'Roller door: safe open and close'], code:`PROGRAM Door
+VAR_INPUT
+  BtnOpen  : BOOL;
+  BtnClose : BOOL;
+  LsOpen   : BOOL;   (* {{مفتاح نهاية: مفتوح بالكامل||limit switch: fully open}} *)
+  LsClosed : BOOL;   (* {{مفتاح نهاية: مغلق بالكامل||limit switch: fully closed}} *)
+  Beam     : BOOL;   (* {{شيء في فتحة الباب||something in the doorway}} *)
+END_VAR
+VAR_OUTPUT
+  MotUp   : BOOL;
+  MotDown : BOOL;
+  Beacon  : BOOL;
+END_VAR
+
+(* {{صعود: يمسك نفسه حتى مفتاح النهاية، ولا يعمل مع النزول||Up: holds itself to the limit, never with down}} *)
+MotUp := (BtnOpen OR MotUp) AND NOT LsOpen AND NOT MotDown;
+
+(* {{نزول: يتوقف فوراً إذا انقطع الشعاع||Down: stops at once if the beam is broken}} *)
+MotDown := (BtnClose OR MotDown) AND NOT LsClosed AND NOT Beam AND NOT MotUp;
+
+Beacon := MotUp OR MotDown;
+
+END_PROGRAM`},
+{sim:'logic', name:['بوابات منطقية على المصابيح', 'Logic gates on the lamps'], code:`PROGRAM Gates
+VAR_INPUT
+  S1, S2, S3, S4 : BOOL;
+  PB1, PB2 : BOOL;
+END_VAR
+VAR_OUTPUT
+  L1, L2, L3, L4 : BOOL;
+END_VAR
+
+L1 := S1 AND S2;           (* {{AND: توالي||AND: in series}} *)
+L2 := S1 OR S2;            (* {{OR: توازي||OR: in parallel}} *)
+L3 := S3 XOR S4;           (* {{XOR: واحد فقط||XOR: exactly one}} *)
+L4 := (PB1 OR L4) AND NOT PB2;   (* {{إمساك ذاتي||seal-in}} *)
+
+END_PROGRAM`},
+{sim:'logic', name:['وماض: مصباح يومض كل نصف ثانية', 'Flasher: a lamp that blinks every half second'], code:`PROGRAM Flasher
+VAR_INPUT
+  S1 : BOOL;          (* {{تشغيل الوميض||flashing on}} *)
+END_VAR
+VAR_OUTPUT
+  L1 : BOOL;
+END_VAR
+VAR
+  Half : TON;
+END_VAR
+
+(* {{المؤقت يعيد تشغيل نفسه كل نصف ثانية||The timer restarts itself every half second}} *)
+Half(IN := S1 AND NOT Half.Q, PT := T#500ms);
+
+(* {{كل نبضة تعكس المصباح||Each pulse flips the lamp}} *)
+IF Half.Q THEN L1 := NOT L1; END_IF;
+IF NOT S1 THEN L1 := FALSE; END_IF;
+
+END_PROGRAM`},
+{sim:'logic', name:['مضختان بالتناوب مع احتياط', 'Two pumps: alternate duty with standby'], code:`PROGRAM DutyStandby
+VAR_INPUT
+  S1 : BOOL;   (* {{طلب ضخ||pumping is needed}} *)
+  S2 : BOOL;   (* {{عطل المضخة 1||pump 1 has failed}} *)
+  S3 : BOOL;   (* {{عطل المضخة 2||pump 2 has failed}} *)
+END_VAR
+VAR_OUTPUT
+  L1 : BOOL;   (* {{المضخة 1||pump 1}} *)
+  L2 : BOOL;   (* {{المضخة 2||pump 2}} *)
+  L4 : BOOL;   (* {{إنذار: لا مضخة متاحة||alarm: no pump available}} *)
+END_VAR
+VAR
+  Done  : F_TRIG;
+  Turn2 : BOOL;   (* {{الدور على المضخة 2||it is pump 2's turn}} *)
+END_VAR
+
+(* {{يتبدل الدور عند انتهاء كل طلب||The turn changes when each request ends}} *)
+Done(CLK := S1);
+IF Done.Q THEN Turn2 := NOT Turn2; END_IF;
+
+(* {{المضخة صاحبة الدور تعمل، والأخرى تأخذ مكانها إذا تعطلت||The duty pump runs; the other one covers if it fails}} *)
+L1 := S1 AND NOT S2 AND (NOT Turn2 OR S3);
+L2 := S1 AND NOT S3 AND NOT L1;
+L4 := S1 AND S2 AND S3;
+
+END_PROGRAM`},
+];
+
+/* =================== LEXER =================== */
+const KW = new Set('PROGRAM END_PROGRAM VAR VAR_INPUT VAR_OUTPUT END_VAR IF THEN ELSIF ELSE END_IF CASE OF END_CASE FOR TO BY DO END_FOR WHILE END_WHILE AND OR XOR NOT MOD TRUE FALSE'.split(' '));
+const ELEM = {BOOL:'BOOL',INT:'INT',DINT:'INT',SINT:'INT',UINT:'INT',UDINT:'INT',WORD:'INT',DWORD:'INT',BYTE:'INT',REAL:'REAL',LREAL:'REAL',TIME:'TIME'};
+/* a start value the declared type cannot hold is refused here, as a PLC compiler would */
+const RANGE = {SINT:[-128,127], INT:[-32768,32767], DINT:[-2147483648,2147483647], UINT:[0,65535], UDINT:[0,4294967295], BYTE:[0,255], WORD:[0,65535], DWORD:[0,4294967295]};
+const FBT = new Set(['TON','TOF','TP','R_TRIG','F_TRIG','CTU','CTD','SR','RS']);
+const FUNCS = new Set(['ABS','MIN','MAX','LIMIT','SQRT']);
+class STError extends Error { constructor(msg, line){ super(msg); this.line = line; } }
+
+function parseTime(s, line){
+  const body = s.replace(/^(T|TIME)#/i, '').replace(/_/g,'');
+  const re = /(\d+(?:\.\d+)?)(ms|d|h|m|s)/gi; let ms = 0, m, used = 0;
+  const mul = {ms:1, s:1000, m:60000, h:3600000, d:86400000};
+  while ((m = re.exec(body))) { ms += parseFloat(m[1]) * mul[m[2].toLowerCase()]; used += m[0].length; }
+  if (!used || used !== body.length) throw new STError(M(`صيغة وقت غير صحيحة: ${s}`, `not a valid time literal: ${s}`), line);
+  return ms;
+}
+function lex(src){
+  const toks = []; let i = 0, line = 1;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '\n') { line++; i++; continue; }
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '(' && src[i+1] === '*') {
+      const end = src.indexOf('*)', i + 2);
+      if (end < 0) throw new STError(M(`تعليق غير مغلق: ينقص *)`, `unterminated comment: *) is missing`), line);
+      line += (src.slice(i, end).match(/\n/g) || []).length; i = end + 2; continue;
+    }
+    if (c === '/' && src[i+1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+    let m;
+    const rest = src.slice(i, i + 64);
+    if ((m = rest.match(/^(?:T|TIME)#[0-9_.a-z]+/i))) { toks.push({t:'num', v: parseTime(m[0], line), time:true, line}); i += m[0].length; continue; }
+    if ((m = rest.match(/^(2|8|16)#[0-9A-Fa-f_]+/))) {
+      const [base, digits] = m[0].split('#');
+      const v = parseInt(digits.replace(/_/g, ''), Number(base));
+      if (!Number.isFinite(v)) throw new STError(M(`رقم غير صحيح: ${m[0]}`, `not a valid number: ${m[0]}`), line);
+      toks.push({t:'num', v, line}); i += m[0].length; continue;
+    }
+    if ((m = rest.match(/^\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?/))) { const raw = m[0].replace(/_/g,''); toks.push({t:'num', v: parseFloat(raw), real: /[.eE]/.test(raw), line}); i += m[0].length; continue; }
+    if ((m = rest.match(/^[A-Za-z_][A-Za-z0-9_]*/))) { const u = m[0].toUpperCase(); toks.push(KW.has(u) ? {t:'kw', v:u, line} : {t:'id', v:u, raw:m[0], line}); i += m[0].length; continue; }
+    const two = src.substr(i, 2);
+    if ([':=','<=','>=','<>','..','=>'].includes(two)) { toks.push({t:'op', v:two, line}); i += 2; continue; }
+    if ('+-*/();,.:=<>&'.includes(c)) { toks.push({t:'op', v:c, line}); i++; continue; }
+    throw new STError(M(`رمز غير متوقع "${c}"`, `unexpected character "${c}"`), line);
+  }
+  toks.push({t:'eof', v:'EOF', line});
+  return toks;
+}
+
+/* =================== PARSER =================== */
+const LEVELS = [['OR'],['XOR'],['AND','&'],['=','<>'],['<','>','<=','>='],['+','-'],['*','/','MOD']];
+function parse(src){
+  const T = lex(src); let p = 0;
+  const peek = (o=0) => T[p+o];
+  const is = (t, v) => peek().t === t && (v === undefined || peek().v === v);
+  const isKw = v => is('kw', v);
+  const isOp = v => is('op', v);
+  const next = () => T[p++];
+  const want = (t, v, what) => { if (!is(t, v)) throw new STError(M(`متوقع ${what || v} لكن وُجد "${peek().raw || peek().v}"`, `expected ${what || v} but found "${peek().raw || peek().v}"`), peek().line); return next(); };
+  const decls = new Map(); let name = 'Main';
+
+  if (isKw('PROGRAM')) { next(); name = want('id', undefined, M(`اسم البرنامج`, `a program name`)).raw; }
+  while (isKw('VAR') || isKw('VAR_INPUT') || isKw('VAR_OUTPUT')) {
+    const cls = {VAR:'var', VAR_INPUT:'in', VAR_OUTPUT:'out'}[next().v];
+    while (!isKw('END_VAR')) {
+      if (is('eof')) throw new STError(M(`ينقص END_VAR`, `END_VAR is missing`), peek().line);
+      const names = [want('id', undefined, M(`اسم متغير`, `a variable name`))];
+      while (isOp(',')) { next(); names.push(want('id', undefined, M(`اسم متغير`, `a variable name`))); }
+      want('op', ':', '":"');
+      const tt = want('id', undefined, M(`نوع البيانات`, `a data type`));
+      const type = ELEM[tt.v] || (FBT.has(tt.v) ? tt.v : null);
+      if (!type) throw new STError(M(`نوع غير مدعوم: ${tt.raw}`, `unsupported type: ${tt.raw}`), tt.line);
+      let init = null;
+      if (isOp(':=')) { next(); init = expr(); }
+      want('op', ';', '";"');
+      const lit = init && (init.k === 'num' ? init.v : init.k === 'un' && init.op === '-' && init.e.k === 'num' ? -init.e.v : null);
+      const range = RANGE[tt.v];
+      if (range && typeof lit === 'number' && (lit < range[0] || lit > range[1])) throw new STError(M(`القيمة ${lit} خارج مدى ${tt.raw}: من ${range[0]} إلى ${range[1]}`, `${lit} does not fit ${tt.raw}: the range is ${range[0]} to ${range[1]}`), tt.line);
+      for (const n of names) {
+        if (decls.has(n.v)) throw new STError(M(`المتغير ${n.raw} معرّف مسبقاً`, `${n.raw} is already declared`), n.line);
+        decls.set(n.v, {name:n.raw, type, iec: tt.v, cls, init, fb: FBT.has(type), line:n.line});
+      }
+    }
+    next();
+  }
+
+  function stmts(stop){
+    const out = [];
+    while (!stop()) {
+      if (is('eof')) throw new STError(M(`نهاية غير متوقعة للبرنامج، تحقق من END_IF / END_CASE`, `unexpected end of program: check END_IF / END_CASE`), peek().line);
+      if (isOp(';')) { next(); continue; }
+      out.push(stmt());
+    }
+    return out;
+  }
+  function stmt(){
+    const tk = peek(), line = tk.line;
+    if (isKw('IF')) {
+      next(); const branches = []; let els = null;
+      const c = expr(); want('kw','THEN');
+      branches.push({cond:c, body: stmts(() => isKw('ELSIF') || isKw('ELSE') || isKw('END_IF'))});
+      while (isKw('ELSIF')) { next(); const c2 = expr(); want('kw','THEN'); branches.push({cond:c2, body: stmts(() => isKw('ELSIF') || isKw('ELSE') || isKw('END_IF'))}); }
+      if (isKw('ELSE')) { next(); els = stmts(() => isKw('END_IF')); }
+      want('kw','END_IF'); if (isOp(';')) next();
+      return {k:'if', branches, els, line};
+    }
+    if (isKw('CASE')) {
+      next(); const e = expr(); want('kw','OF');
+      const arms = []; let els = null;
+      const atLabel = () => is('num') || (isOp('-') && peek(1).t === 'num');
+      while (!isKw('END_CASE') && !isKw('ELSE')) {
+        if (!atLabel()) throw new STError(M(`متوقع رقم حالة في CASE`, `expected a case label in CASE`), peek().line);
+        const labels = [];
+        do {
+          if (isOp(',')) next();
+          const neg = isOp('-') ? (next(), -1) : 1;
+          const lo = neg * want('num').v; let hi = lo;
+          if (isOp('..')) { next(); const n2 = isOp('-') ? (next(), -1) : 1; hi = n2 * want('num').v; }
+          labels.push([lo, hi]);
+        } while (isOp(','));
+        want('op', ':', M('":" بعد رقم الحالة', '":" after the case label'));
+        const body = stmts(() => isKw('END_CASE') || isKw('ELSE') || (atLabel() && (peek(1).v === ':' || peek(1).v === ',' || peek(1).v === '..' || peek(2).v === ':')));
+        arms.push({labels, body});
+      }
+      if (isKw('ELSE')) { next(); els = stmts(() => isKw('END_CASE')); }
+      want('kw','END_CASE'); if (isOp(';')) next();
+      return {k:'case', e, arms, els, line};
+    }
+    if (isKw('FOR')) {
+      next(); const v = want('id', undefined, M(`متغير العدّاد`, `the loop variable`)); want('op', ':=');
+      const from = expr(); want('kw','TO'); const to = expr(); let by = null;
+      if (isKw('BY')) { next(); by = expr(); }
+      want('kw','DO'); const body = stmts(() => isKw('END_FOR')); want('kw','END_FOR'); if (isOp(';')) next();
+      return {k:'for', v:v.v, from, to, by, body, line};
+    }
+    if (isKw('WHILE')) {
+      next(); const c = expr(); want('kw','DO'); const body = stmts(() => isKw('END_WHILE')); want('kw','END_WHILE'); if (isOp(';')) next();
+      return {k:'while', c, body, line};
+    }
+    if (is('id')) {
+      const id = next();
+      if (isOp('(')) {
+        next(); const args = [];
+        while (!isOp(')')) {
+          const an = want('id', undefined, M(`اسم مدخل الكتلة`, `a block input name`)); want('op', ':=', '":="');
+          args.push({n: an.v, e: expr(), line: an.line});
+          if (isOp(',')) next(); else break;
+        }
+        want('op', ')'); want('op', ';', '";"');
+        return {k:'call', n:id.v, args, line};
+      }
+      let mem = null;
+      if (isOp('.')) { next(); mem = want('id', undefined, M(`اسم عضو`, `a member name`)).v; }
+      want('op', ':=', M('":=" (الإسناد في ST يكون بـ := وليس =)', '":=" (assignment in ST is :=, not =)'));
+      const e = expr(); want('op', ';', M('";" في نهاية السطر', '";" at the end of the statement'));
+      return {k:'as', n:id.v, mem, e, line};
+    }
+    throw new STError(M(`تعليمة غير متوقعة "${tk.raw || tk.v}"`, `unexpected statement "${tk.raw || tk.v}"`), line);
+  }
+
+  function expr(){ return bin(0); }
+  function bin(lv){
+    if (lv >= LEVELS.length) return unary();
+    let l = bin(lv + 1);
+    while ((peek().t === 'op' || peek().t === 'kw') && LEVELS[lv].includes(peek().v)) {
+      const op = next(); const r = bin(lv + 1);
+      l = {k:'bin', op: op.v === '&' ? 'AND' : op.v, l, r, line: op.line};
+    }
+    return l;
+  }
+  function unary(){
+    if (isKw('NOT')) { const t = next(); return {k:'un', op:'NOT', e: unary(), line:t.line}; }
+    if (isOp('-')) { const t = next(); return {k:'un', op:'-', e: unary(), line:t.line}; }
+    return primary();
+  }
+  function primary(){
+    const t = peek();
+    if (t.t === 'num') { next(); return {k:'num', v:t.v, time:!!t.time, real:!!t.real}; }
+    if (isKw('TRUE') || isKw('FALSE')) { next(); return {k:'bool', v: t.v === 'TRUE'}; }
+    if (isOp('(')) { next(); const e = expr(); want('op', ')'); return e; }
+    if (t.t === 'id') {
+      next();
+      if (isOp('(')) {
+        if (!FUNCS.has(t.v)) throw new STError(M(`دالة غير مدعومة: ${t.raw}`, `unsupported function: ${t.raw}`), t.line);
+        next(); const args = [];
+        while (!isOp(')')) { args.push(expr()); if (isOp(',')) next(); else break; }
+        want('op', ')');
+        return {k:'fn', n:t.v, args, line:t.line};
+      }
+      if (isOp('.')) { next(); const m = want('id', undefined, M(`اسم عضو`, `a member name`)); return {k:'mem', n:t.v, m:m.v, line:t.line}; }
+      return {k:'id', n:t.v, line:t.line};
+    }
+    throw new STError(M(`متوقع تعبير لكن وُجد "${t.raw || t.v}"`, `expected an expression but found "${t.raw || t.v}"`), t.line);
+  }
+
+  const body = stmts(() => isKw('END_PROGRAM') || is('eof'));
+  if (isKw('END_PROGRAM')) next();
+  if (!is('eof')) throw new STError(M(`نص زائد بعد END_PROGRAM`, `extra text after END_PROGRAM`), peek().line);
+  check(body, decls);
+  return {name, decls, body};
+}
+
+/* semantic check: every name must be declared, members only on FBs */
+const FB_MEMBERS = {TON:['IN','PT','Q','ET'],TOF:['IN','PT','Q','ET'],TP:['IN','PT','Q','ET'],R_TRIG:['CLK','Q'],F_TRIG:['CLK','Q'],CTU:['CU','R','PV','Q','CV'],CTD:['CD','LD','PV','Q','CV'],SR:['S1','R','Q1'],RS:['S','R1','Q1']};
+const FB_OUT = {Q:1, ET:1, CV:1, Q1:1};
+function check(body, decls){
+  const need = (n, line) => { const d = decls.get(n); if (!d) throw new STError(M(`متغير غير معرّف: ${n}. أضفه في قسم VAR`, `undeclared variable: ${n}. Add it to a VAR section`), line); return d; };
+  const ex = e => {
+    if (!e) return;
+    if (e.k === 'id') { const d = need(e.n, e.line); if (d.fb) throw new STError(M(`${d.name} كتلة وظيفية، استخدم ${d.name}.Q مثلاً`, `${d.name} is a function block: use ${d.name}.Q, for example`), e.line); }
+    else if (e.k === 'mem') { const d = need(e.n, e.line); if (!d.fb || !FB_MEMBERS[d.type].includes(e.m)) throw new STError(M(`العضو ${e.m} غير موجود في ${d.name}`, `${d.name} has no member ${e.m}`), e.line); }
+    else if (e.k === 'bin') { ex(e.l); ex(e.r); }
+    else if (e.k === 'un') ex(e.e);
+    else if (e.k === 'fn') e.args.forEach(ex);
+  };
+  const st = list => list.forEach(s => {
+    if (s.k === 'as') { const d = need(s.n, s.line); if (d.fb && !s.mem) throw new STError(M(`لا يمكن الإسناد مباشرة إلى كتلة ${d.name}`, `cannot assign directly to the block ${d.name}`), s.line); if (s.mem && (!d.fb || !FB_MEMBERS[d.type].includes(s.mem))) throw new STError(M(`العضو ${s.mem} غير موجود في ${d.name}`, `${d.name} has no member ${s.mem}`), s.line); if (!s.mem && d.cls === 'in') throw new STError(M(`${d.name} مدخل (VAR_INPUT) ويُقرأ فقط`, `${d.name} is an input (VAR_INPUT) and is read-only`), s.line); ex(s.e); }
+    else if (s.k === 'call') { const d = need(s.n, s.line); if (!d.fb) throw new STError(M(`${d.name} ليس كتلة وظيفية`, `${d.name} is not a function block`), s.line); s.args.forEach(a => { if (!FB_MEMBERS[d.type].includes(a.n) || FB_OUT[a.n]) throw new STError(M(`${a.n} ليس مدخلاً للكتلة ${d.type}`, `${a.n} is not an input of a ${d.type} block`), a.line); ex(a.e); }); }
+    else if (s.k === 'if') { s.branches.forEach(b => { ex(b.cond); st(b.body); }); if (s.els) st(s.els); }
+    else if (s.k === 'case') { ex(s.e); s.arms.forEach(a => st(a.body)); if (s.els) st(s.els); }
+    else if (s.k === 'for') { need(s.v, s.line); ex(s.from); ex(s.to); ex(s.by); st(s.body); }
+    else if (s.k === 'while') { ex(s.c); st(s.body); }
+  });
+  st(body);
+}
+
+/* =================== RUNTIME =================== */
+function newFB(type){
+  switch (type) {
+    case 'TON': case 'TOF': case 'TP': return {IN:false, PT:0, Q:false, ET:0, _p:false, _b:false};
+    case 'R_TRIG': case 'F_TRIG': return {CLK:false, Q:false, _m: type === 'F_TRIG'};
+    case 'CTU': return {CU:false, R:false, PV:0, Q:false, CV:0, _p:false};
+    case 'CTD': return {CD:false, LD:false, PV:0, Q:false, CV:0, _p:false};
+    case 'SR': return {S1:false, R:false, Q1:false};
+    case 'RS': return {S:false, R1:false, Q1:false};
+  }
+}
+function execFB(type, f, dt){
+  switch (type) {
+    case 'TON': if (f.IN) { f.ET = Math.min(f.PT, (f._p ? f.ET : 0) + dt); f.Q = f.ET >= f.PT; } else { f.ET = 0; f.Q = false; } f._p = f.IN; break;
+    case 'TOF': if (f.IN) { f.Q = true; f.ET = 0; } else if (f.Q) { f.ET = Math.min(f.PT, f.ET + dt); if (f.ET >= f.PT) f.Q = false; } f._p = f.IN; break;
+    case 'TP':
+      if (!f._b && f.IN && !f._p) { f._b = true; f.ET = 0; }
+      if (f._b) { f.ET = Math.min(f.PT, f.ET + dt); f.Q = f.ET < f.PT; if (f.ET >= f.PT) f._b = false; }
+      else { f.Q = false; if (!f.IN) f.ET = 0; }
+      f._p = f.IN; break;
+    case 'R_TRIG': f.Q = f.CLK && !f._m; f._m = f.CLK; break;
+    case 'F_TRIG': f.Q = !f.CLK && !f._m; f._m = !f.CLK; break;
+    case 'CTU': if (f.R) f.CV = 0; else if (f.CU && !f._p) f.CV++; f._p = f.CU; f.Q = f.CV >= f.PV; break;
+    case 'CTD': if (f.LD) f.CV = f.PV; else if (f.CD && !f._p) f.CV--; f._p = f.CD; f.Q = f.CV <= 0; break;
+    case 'SR': f.Q1 = f.S1 || (!f.R && f.Q1); break;
+    case 'RS': f.Q1 = !f.R1 && (f.S || f.Q1); break;
+  }
+}
+const coerce = (type, v) => type === 'BOOL' ? !!v : type === 'INT' ? Math.trunc(Number(v)) : Number(v);
+const FB_TYPES_IN = {PT:'TIME', PV:'INT'};
+
+function makeVM(prog){
+  const mem = {};
+  const vm = {prog, mem, dt:50};
+  const ev = e => {
+    switch (e.k) {
+      case 'num': return e.v;
+      case 'bool': return e.v;
+      case 'id': return mem[e.n];
+      case 'mem': return mem[e.n][e.m];
+      case 'un': { const v = ev(e.e); return e.op === 'NOT' ? !v : -v; }
+      case 'fn': { const a = e.args.map(ev);
+        if (e.n === 'ABS') return Math.abs(a[0]);
+        if (e.n === 'SQRT') return Math.sqrt(a[0]);
+        if (e.n === 'MIN') return Math.min(...a);
+        if (e.n === 'MAX') return Math.max(...a);
+        if (e.n === 'LIMIT') return Math.min(Math.max(a[1], a[0]), a[2]);
+        return 0; }
+      case 'bin': {
+        const op = e.op;
+        if (op === 'AND') return !!ev(e.l) && !!ev(e.r);
+        if (op === 'OR') return !!ev(e.l) || !!ev(e.r);
+        if (op === 'XOR') return !!ev(e.l) !== !!ev(e.r);
+        const l = ev(e.l), r = ev(e.r);
+        switch (op) {
+          case '+': return l + r; case '-': return l - r; case '*': return l * r;
+          case '/': if (r === 0) throw new STError(M(`قسمة على صفر`, `division by zero`), e.line); return l / r;
+          case 'MOD': if (r === 0) throw new STError(M(`MOD على صفر`, `MOD by zero`), e.line); return l % r;
+          case '=': return l === r; case '<>': return l !== r;
+          case '<': return l < r; case '>': return l > r; case '<=': return l <= r; case '>=': return l >= r;
+        }
+      }
+    }
+  };
+  const run = list => {
+    for (const s of list) {
+      switch (s.k) {
+        case 'as': { const d = prog.decls.get(s.n); const v = ev(s.e);
+          if (s.mem) mem[s.n][s.mem] = coerce(FB_TYPES_IN[s.mem] || (typeof mem[s.n][s.mem] === 'boolean' ? 'BOOL' : 'REAL'), v);
+          else mem[s.n] = coerce(d.type, v); break; }
+        case 'call': { const d = prog.decls.get(s.n); const f = mem[s.n];
+          for (const a of s.args) { const v = ev(a.e); f[a.n] = FB_TYPES_IN[a.n] ? Number(v) : !!v; }
+          execFB(d.type, f, vm.dt); break; }
+        case 'if': { let done = false;
+          for (const b of s.branches) if (ev(b.cond)) { run(b.body); done = true; break; }
+          if (!done && s.els) run(s.els); break; }
+        case 'case': { const v = ev(s.e); let hit = false;
+          for (const a of s.arms) if (a.labels.some(([lo, hi]) => v >= lo && v <= hi)) { run(a.body); hit = true; break; }
+          if (!hit && s.els) run(s.els); break; }
+        case 'for': { const d = prog.decls.get(s.v); const to = ev(s.to), by = s.by ? ev(s.by) : 1; let n = 0;
+          if (by === 0) throw new STError(M(`خطوة FOR تساوي صفر`, `the FOR step is zero`), s.line);
+          for (mem[s.v] = coerce(d.type, ev(s.from)); by > 0 ? mem[s.v] <= to : mem[s.v] >= to; mem[s.v] += by) {
+            if (++n > 10000) throw new STError(M(`FOR تجاوز 10000 دورة في مسح واحد`, `FOR ran more than 10000 iterations in one scan`), s.line);
+            run(s.body);
+          } break; }
+        case 'while': { let n = 0; while (ev(s.c)) { if (++n > 10000) throw new STError(M(`حلقة WHILE لا تنتهي: تجاوزت 10000 دورة في مسح واحد (Watchdog)`, `WHILE never ends: more than 10000 iterations in one scan (watchdog)`), s.line); run(s.body); } break; }
+      }
+    }
+  };
+  vm.reset = () => {
+    for (const [k, d] of prog.decls) {
+      if (d.fb) mem[k] = newFB(d.type);
+      else mem[k] = coerce(d.type, d.init ? ev(d.init) : 0);
+    }
+  };
+  vm.scan = dt => { vm.dt = dt; run(prog.body); };
+  vm.reset();
+  return vm;
+}
+
+/* =================== SCL EXPORT =================== */
+const PREC = {OR:1, XOR:2, AND:3, '=':4, '<>':4, '<':5, '>':5, '<=':5, '>=':5, '+':6, '-':6, '*':7, '/':7, MOD:7};
+const SCL_FB = {TON:'TON_TIME', TOF:'TOF_TIME', TP:'TP_TIME', CTU:'CTU_INT', CTD:'CTD_INT', R_TRIG:'R_TRIG', F_TRIG:'F_TRIG', SR:'SR', RS:'RS'};
+/* the declared type, not the one the VM runs it as: a DINT must not reach TIA Portal as an Int */
+const SCL_TYPE = {BOOL:'Bool', INT:'Int', DINT:'DInt', SINT:'SInt', UINT:'UInt', UDINT:'UDInt', WORD:'Word', DWORD:'DWord', BYTE:'Byte', REAL:'Real', LREAL:'LReal', TIME:'Time'};
+const timeLit = ms => ms % 1000 === 0 ? `T#${ms/1000}s` : `T#${ms}ms`;
+function toSCL(prog){
+  const D = n => prog.decls.get(n).name;
+  const pe = (e, parent = 0) => {
+    switch (e.k) {
+      case 'num': return e.time ? timeLit(e.v) : (e.real && Number.isInteger(e.v) ? e.v.toFixed(1) : String(e.v));
+      case 'bool': return e.v ? 'TRUE' : 'FALSE';
+      case 'id': return '#' + D(e.n);
+      case 'mem': return `#${D(e.n)}.${e.m}`;
+      case 'un': return e.op === 'NOT' ? `NOT ${pe(e.e, 8)}` : `-${pe(e.e, 8)}`;
+      case 'fn': return `${e.n}(${e.args.map(a => pe(a)).join(', ')})`;
+      case 'bin': { const p = PREC[e.op]; const s = `${pe(e.l, p)} ${e.op} ${pe(e.r, p + 1)}`; return p < parent ? `(${s})` : s; }
+    }
+  };
+  const out = []; const ind = n => '   '.repeat(n);
+  const ps = (list, n) => list.forEach(s => {
+    switch (s.k) {
+      case 'as': out.push(`${ind(n)}#${D(s.n)}${s.mem ? '.' + s.mem : ''} := ${pe(s.e)};`); break;
+      case 'call': out.push(`${ind(n)}#${D(s.n)}(${s.args.map(a => `${a.n} := ${pe(a.e)}`).join(',\n' + ind(n) + ' '.repeat(D(s.n).length + 2))});`); break;
+      case 'if': s.branches.forEach((b, i) => { out.push(`${ind(n)}${i ? 'ELSIF' : 'IF'} ${pe(b.cond)} THEN`); ps(b.body, n + 1); });
+        if (s.els) { out.push(`${ind(n)}ELSE`); ps(s.els, n + 1); } out.push(`${ind(n)}END_IF;`); break;
+      case 'case': out.push(`${ind(n)}CASE ${pe(s.e)} OF`);
+        s.arms.forEach(a => { out.push(`${ind(n + 1)}${a.labels.map(([l, h]) => l === h ? l : `${l}..${h}`).join(', ')}:`); ps(a.body, n + 2); });
+        if (s.els) { out.push(`${ind(n + 1)}ELSE`); ps(s.els, n + 2); } out.push(`${ind(n)}END_CASE;`); break;
+      case 'for': out.push(`${ind(n)}FOR #${D(s.v)} := ${pe(s.from)} TO ${pe(s.to)}${s.by ? ' BY ' + pe(s.by) : ''} DO`); ps(s.body, n + 1); out.push(`${ind(n)}END_FOR;`); break;
+      case 'while': out.push(`${ind(n)}WHILE ${pe(s.c)} DO`); ps(s.body, n + 1); out.push(`${ind(n)}END_WHILE;`); break;
+    }
+  });
+  const sec = (cls, kw) => {
+    const ds = [...prog.decls.values()].filter(d => d.cls === cls); if (!ds.length) return;
+    out.push(`   ${kw}`);
+    ds.forEach(d => out.push(`      ${d.name} : ${d.fb ? SCL_FB[d.type] : SCL_TYPE[d.iec]}${d.init ? ' := ' + pe(d.init) : ''};`));
+    out.push('   END_VAR');
+  };
+  out.push(`FUNCTION_BLOCK "${prog.name}"`, `{ S7_Optimized_Access := 'TRUE' }`, 'VERSION : 0.1');
+  sec('in', 'VAR_INPUT'); sec('out', 'VAR_OUTPUT'); sec('var', 'VAR');
+  out.push('', 'BEGIN'); ps(prog.body, 1); out.push('END_FUNCTION_BLOCK');
+  return out.join('\n');
+}
+
+/* =================== EDITOR =================== */
+const $ = id => document.getElementById(id);
+const src = $('src'), hl = $('hl'), gut = $('gut');
+const escH = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const TYPES_RE = 'BOOL|INT|DINT|SINT|UINT|UDINT|WORD|DWORD|BYTE|REAL|LREAL|TIME';
+const FB_RE = 'TON|TOF|TP|R_TRIG|F_TRIG|CTU|CTD|SR|RS|ABS|MIN|MAX|LIMIT|SQRT';
+const HL = new RegExp(`(\\(\\*[\\s\\S]*?\\*\\)|//[^\\n]*)|((?:T|TIME)#[0-9_.a-z]+)|\\b(${[...KW].join('|')})\\b|\\b(${TYPES_RE})\\b|\\b(${FB_RE})\\b|\\b(\\d[\\d_]*(?:\\.\\d+)?)\\b`, 'gi');
+let errLine = 0;
+function paint(){
+  const v = src.value;
+  let html = '', last = 0, m;
+  HL.lastIndex = 0;
+  while ((m = HL.exec(v))) {
+    html += escH(v.slice(last, m.index));
+    const cls = m[1] ? 't-cm' : m[2] ? 't-tm' : m[3] ? 't-kw' : m[4] ? 't-ty' : m[5] ? 't-fb' : 't-num';
+    html += `<span class="${cls}">${escH(m[0])}</span>`;
+    last = HL.lastIndex;
+  }
+  hl.innerHTML = html + escH(v.slice(last)) + '\n';
+  const n = v.split('\n').length;
+  let g = '';
+  for (let i = 1; i <= n; i++) g += `<div${i === errLine ? ' class="err"' : ''}>${i}</div>`;
+  gut.innerHTML = g;
+  sync();
+}
+/* the coloured copy and the line numbers follow the textarea by transform, never by their own
+   scrolling, which a browser would clamp at a different place near the last lines */
+function sync(){
+  hl.style.transform = `translate(${-src.scrollLeft}px,${-src.scrollTop}px)`;
+  gut.style.transform = `translateY(${-src.scrollTop}px)`;
+}
+src.addEventListener('scroll', sync);
+src.addEventListener('input', () => { errLine = 0; paint(); $('dirty').hidden = !vm; save(); scheduleLadder(); });
+src.addEventListener('keydown', e => {
+  if (e.key === 'Tab') { e.preventDefault(); const s = src.selectionStart; src.setRangeText('  ', s, src.selectionEnd, 'end'); src.dispatchEvent(new Event('input')); }
+});
+/* a program handed over by a lesson is not the visitor's own draft, so it is not saved over it */
+const save = () => { if (HANDED) return; try { localStorage.setItem('hfa-st-lab', src.value); } catch (e) {} };
+const setSource = text => { src.value = text; errLine = 0; paint(); $('dirty').hidden = !vm; save(); };
+
+/* =================== PROCESS =================== */
+const {SIMS, pick} = window.HFASims;
+let sim = SIMS[0], ps = sim.make();
+const io = {};
+let vm = null, timer = null, scans = 0, lastT = 0, running = false, history = [];
+const con = $('con');
+function log(cls, en, ar){ const d = document.createElement('div'); d.className = cls; d.innerHTML = `${escH(en)}${ar ? ' <span>' + escH(ar) + '</span>' : ''}`; con.prepend(d); while (con.children.length > 40) con.lastChild.remove(); }
+function setLeds(state){ $('ledRun').classList.toggle('on', state === 'run'); $('ledStop').classList.toggle('on', state !== 'run'); $('ledErr').classList.toggle('on', state === 'err'); }
+
+let mimicEls = {};
+const mq = id => mimicEls[id] || (mimicEls[id] = $('mimic').querySelector('#' + id));
+function mountSim(next){
+  sim = next; ps = sim.make(); history = []; mimicEls = {};
+  for (const k of Object.keys(io)) delete io[k];
+  $('sim').value = sim.id;
+  $('simName').textContent = M(sim.name[0], sim.name[1]);
+  $('simTag').textContent = sim.tag;
+  $('mimic').innerHTML = sim.svg;
+  $('mimic').setAttribute('aria-label', M(sim.aria[0], sim.aria[1]));
+  $('trend').hidden = !sim.trend(ps);
+  const pbs = $('pbs'); pbs.innerHTML = '';
+  for (const c of sim.controls) {
+    const w = document.createElement('div'); w.className = 'pb';
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', c.label);
+    if (c.kind === 'sw') { b.className = 'sw'; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { ps[c.key] = !ps[c.key]; b.setAttribute('aria-pressed', String(!!ps[c.key])); }; b.dataset.key = c.key; }
+    else { b.className = 'round ' + (c.cls || ''); bindPB(b, c.key); }
+    w.append(b, document.createTextNode(c.label)); pbs.append(w);
+  }
+  const ins = Object.keys(sim.in).map(k => `<code>${k}</code>`).join(' '), outs = sim.out.map(k => `<code>${k}</code>`).join(' ');
+  $('ioHelp').innerHTML = M(`أي متغير بهذه الأسماء يرتبط تلقائياً بالعملية: ${ins} كمداخل، و${outs} كمخارج.`, `Any variable with these names is wired to the process: ${ins} as inputs, and ${outs} as outputs.`);
+  $('tags').innerHTML = [...Object.keys(sim.in), ...sim.out].map(t => `<option value="${t}">`).join('');
+}
+function bindPB(b, key){
+  const on = e => { e.preventDefault(); ps[key] = true; b.classList.add('down'); try { b.setPointerCapture(e.pointerId); } catch (_) {} };
+  const off = () => { ps[key] = false; b.classList.remove('down'); };
+  b.addEventListener('pointerdown', on);
+  b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+  b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); ps[key] = true; b.classList.add('down'); } });
+  b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') off(); });
+  b.addEventListener('blur', off);
+}
+/* the program's own I/O names choose the process it runs against */
+function simFor(prog){ return pick(new Set([...prog.decls.keys()])); }
+
+function compile(){
+  try {
+    const prog = parse(src.value);
+    errLine = 0; paint();
+    $('scl').value = toSCL(prog);
+    showLadder(prog);
+    return prog;
+  } catch (e) {
+    if (!(e instanceof STError)) throw e;
+    errLine = e.line || 0; paint();
+    log('e', `L${e.line} ✕`, e.message); setLeds('err');
+    return null;
+  }
+}
+function readInputs(){
+  const m = vm.mem, d = vm.prog.decls, x = sim.inputs(ps);
+  for (const k in x) if (d.has(k) && !d.get(k).fb) m[k] = coerce(d.get(k).type, x[k]);
+}
+function writeOutputs(){
+  const m = vm.mem, d = vm.prog.decls;
+  for (const n of sim.out) { const k = n.toUpperCase(); io[k] = d.has(k) && !d.get(k).fb ? !!m[k] : false; }
+}
+function scanOnce(dt){
+  readInputs();
+  const t0 = performance.now();
+  try { vm.scan(dt); }
+  catch (e) {
+    if (!(e instanceof STError)) throw e;
+    stop(); errLine = e.line; paint(); setLeds('err'); log('e', `L${e.line} RUNTIME ✕`, e.message); return;
+  }
+  $('sT').textContent = (performance.now() - t0).toFixed(2);
+  writeOutputs();
+  scans++; $('sN').textContent = scans;
+}
+function loop(){
+  const now = performance.now(); const dt = Math.min(200, now - lastT); lastT = now;
+  scanOnce(dt); sim.physics(ps, io, dt);
+}
+function start(){
+  const prog = compile(); if (!prog) return;
+  stop(true);
+  const want = simFor(prog);
+  if (want !== sim) mountSim(want);
+  vm = makeVM(prog); scans = 0; $('dirty').hidden = true;
+  running = true; lastT = performance.now();
+  timer = setInterval(loop, 50);
+  setLeds('run'); $('bStop').disabled = false;
+  log('s', `DOWNLOAD OK · ${prog.name} · ${prog.decls.size} vars`, M(`تم التحميل والتشغيل`, `downloaded and running`));
+}
+function stop(silent){
+  if (timer) clearInterval(timer); timer = null;
+  if (running && !silent) { log('i', 'STOP', M(`توقف البرنامج، المخارج أُطفئت`, `program stopped, outputs cleared`)); setLeds('stop'); }
+  running = false; $('bStop').disabled = true;
+  for (const k of Object.keys(io)) io[k] = false;
+}
+$('bRun').onclick = start;
+$('bStop').onclick = () => stop();
+$('bStep').onclick = () => {
+  if (running) return;
+  if (!vm || !$('dirty').hidden) { const p = compile(); if (!p) return; const want = simFor(p); if (want !== sim) mountSim(want); vm = makeVM(p); scans = 0; $('dirty').hidden = true; }
+  scanOnce(50); sim.physics(ps, io, 50); setLeds('stop');
+};
+$('bReset').onclick = () => {
+  const keep = {}; for (const c of sim.controls) if (c.kind === 'sw') keep[c.key] = false;
+  ps = sim.make(); history = []; if (vm) vm.reset();
+  $('pbs').querySelectorAll('button.sw').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  log('i', 'PROCESS RESET', M(`أُعيدت العملية إلى بدايتها وصُفّرت الذاكرة`, `process back to its start and memory cleared`));
+};
+$('bCopy').onclick = () => {
+  const ta = $('scl');
+  navigator.clipboard?.writeText(ta.value).then(() => log('s', 'SCL COPIED', M(`نُسخ كود SCL`, `SCL copied`)), () => { ta.select(); log('i', 'SELECT', M(`حدّد النص وانسخه يدوياً`, `select the text and copy it manually`)); })
+    ?? (ta.select(), log('i', 'SELECT', M(`حدّد النص وانسخه يدوياً`, `select the text and copy it manually`)));
+};
+/* Share: a link to the workshop page with the program in the fragment, so nothing reaches a server
+   and whoever opens it gets the code loaded and ready to run. */
+const shareUrl = (loc, lang, code) => {
+  // a downloaded copy or a fork has no workshop page of its own, so its links open on the site
+  const here = /^https?:$/.test(loc.protocol) && loc.pathname === '/labs/st-lab.html';
+  return `${here ? loc.origin : 'https://husseinfadhel.com'}/${lang}/workshop/st-lab#code=${encodeURIComponent(code)}`;
+};
+$('bShare').onclick = () => {
+  const url = shareUrl(location, LANG, src.value);
+  const done = () => log('s', 'LINK COPIED', M(`نُسخ رابط البرنامج، الصقه أينما تريد`, `link to this program copied, paste it anywhere`));
+  const manual = () => { window.prompt(M(`انسخ الرابط:`, `Copy the link:`), url); };
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    navigator.share({ title: M(`برنامج Structured Text`, `Structured Text program`), url }).catch(() => {});
+    return;
+  }
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done, manual);
+  else manual();
+};
+
+/* =================== LADDER =================== */
+const LD = window.HFALadder;
+const LDL = {network: M('سطر', 'Network'), calc: M('حساب', 'CALC'), stBlock: M('كتلة ST · لا مكافئ لها في Ladder', 'ST block · no ladder equivalent'), aria: M('مخطط Ladder للبرنامج', 'Ladder diagram of the program')};
+let ld = null, ldRungs = [], ldProg = null, ldMem = null, ldTimer = 0;
+function showLadder(prog){
+  ldProg = prog;
+  ldRungs = LD.fromProgram(prog, src.value);
+  ld = LD.render(ldRungs, {labels: LDL, val: tag => memNow()[tag.toUpperCase()], mem: memNow});
+  ldMem = null;
+  const host = $('ld'); host.innerHTML = ld.svg;
+  host.querySelectorAll('.rung').forEach(g => { if (editable(ldRungs[+g.dataset.r])) g.classList.add('edit'); });
+}
+/* while nothing runs, the diagram shows the program's starting values */
+function memNow(){ if (vm && vm.prog === ldProg) return vm.mem; if (!ldMem) { try { ldMem = makeVM(ldProg).mem; } catch (e) { ldMem = {}; } } return ldMem; }
+function scheduleLadder(){
+  clearTimeout(ldTimer);
+  ldTimer = setTimeout(() => { try { const p = parse(src.value); $('scl').value = toSCL(p); showLadder(p); } catch (e) { if (!(e instanceof STError)) throw e; } }, 400);
+}
+const editable = r => r && r.only && r.out.t !== 'st' && r.out.t !== 'move' && !!LD.dnf(r.cond);
+$('ld').addEventListener('click', e => {
+  const g = e.target.closest('.rung.edit'); if (!g) return;
+  openBuilder(+g.dataset.r);
+});
+
+/* where each top-level statement sits in the source: from its first line to its last code line,
+   leaving the comment lines that introduce the next statement where they are */
+function stmtRange(i){
+  const lines = src.value.split('\n'), body = ldProg.body;
+  const first = body[i].line;
+  let last;
+  if (i + 1 < body.length) last = body[i + 1].line - 1;
+  else { last = lines.length; for (let k = lines.length; k >= 1; k--) if (/^\s*END_PROGRAM\b/i.test(lines[k - 1])) { last = k - 1; break; } }
+  const blank = t => !t.trim() || /^\s*(\(\*.*\*\)|\/\/.*)\s*$/.test(t);
+  while (last > first && blank(lines[last - 1])) last--;
+  return [first, last];
+}
+
+/* =================== RUNG BUILDER =================== */
+let rb = null; // {rows:[[{k,v}]], edit: index of the statement, or -1 for a new rung}
+const OUT_FB = new Set(['TON', 'TOF', 'TP', 'CTU', 'CTD', 'R_TRIG', 'F_TRIG']);
+function openBuilder(ri){
+  rb = {rows: [[{k:'no', v:''}]], edit: -1};
+  $('rbOutT').value = 'coil'; $('rbOutTag').value = ''; $('rbP1').value = ''; $('rbP2').value = '';
+  if (ri !== undefined) {
+    const r = ldRungs[ri];
+    rb.edit = r.src;
+    rb.rows = LD.dnf(r.cond).map(row => row.map(n => n.t === 'cmp' ? {k:'cmp', v:n.text} : {k:n.t, v:n.tag}));
+    if (!rb.rows.length || (rb.rows.length === 1 && !rb.rows[0].length)) rb.rows = [[]];
+    const o = r.out;
+    if (o.t === 'fb') {
+      $('rbOutT').value = o.type; $('rbOutTag').value = o.inst;
+      const p = Object.fromEntries(o.params.map(s => s.split(' := ')));
+      $('rbP1').value = p.PT || p.PV || ''; $('rbP2').value = p.R || p.LD || '';
+    } else { $('rbOutT').value = o.t; $('rbOutTag').value = o.tag; }
+  }
+  $('rbTitle').textContent = rb.edit < 0 ? M('سطر جديد', 'New rung') : M(`تعديل السطر`, `Edit rung`);
+  $('rbSave').textContent = rb.edit < 0 ? M('أضف السطر إلى البرنامج', 'Add the rung to the program') : M('احفظ التعديل في البرنامج', 'Save the change to the program');
+  $('rbDel').hidden = rb.edit < 0;
+  $('rb').hidden = false;
+  drawBuilder();
+  $('rb').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+function drawBuilder(){
+  const host = $('rbRows'); host.innerHTML = '';
+  rb.rows.forEach((row, ri) => {
+    const d = document.createElement('div'); d.className = 'rb-row';
+    d.innerHTML = `<b>${ri ? 'OR' : 'IF'}</b>`;
+    row.forEach((el, ei) => {
+      const s = document.createElement('span'); s.className = 'rb-el';
+      s.innerHTML = `<select aria-label="${M('نوع التماس', 'contact type')}"><option value="no">-| |- NO</option><option value="nc">-|/|- NC</option><option value="cmp">[ ≷ ] CMP</option></select><input list="tags" class="${el.k === 'cmp' ? 'wide' : ''}" aria-label="${M('اسم أو مقارنة', 'name or comparison')}"><button type="button" aria-label="${M('احذف التماس', 'remove contact')}">✕</button>`;
+      const [sel, inp, del] = s.children;
+      sel.value = el.k; inp.value = el.v; inp.placeholder = el.k === 'cmp' ? 'Level > 50.0' : 'Start';
+      sel.onchange = () => { el.k = sel.value; drawBuilder(); };
+      inp.oninput = () => { el.v = inp.value; previewBuilder(); };
+      del.onclick = () => { row.splice(ei, 1); if (!row.length && rb.rows.length > 1) rb.rows.splice(ri, 1); drawBuilder(); };
+      d.append(s);
+    });
+    const add = document.createElement('button'); add.type = 'button'; add.textContent = M('+ تماس (AND)', '+ Contact (AND)');
+    add.onclick = () => { row.push({k:'no', v:''}); drawBuilder(); };
+    d.append(add);
+    host.append(d);
+  });
+  const t = $('rbOutT').value, fb = OUT_FB.has(t);
+  $('rbP1').hidden = !['TON', 'TOF', 'TP', 'CTU', 'CTD'].includes(t);
+  $('rbP1').placeholder = t.startsWith('CT') ? 'PV: 3' : 'PT: T#2s';
+  $('rbP2').hidden = !['CTU', 'CTD'].includes(t);
+  $('rbP2').placeholder = t === 'CTD' ? 'LD: Start' : 'R: Start';
+  $('rbOutTag').placeholder = fb ? (t.startsWith('CT') ? 'Count1' : t === 'R_TRIG' || t === 'F_TRIG' ? 'Edge1' : 'Timer1') : 'Pump';
+  previewBuilder();
+}
+function builderRung(){
+  const rows = rb.rows.map(r => r.filter(e => e.v.trim()).map(e => e.k === 'cmp' ? {t:'cmp', text:e.v.trim()} : {t:e.k, tag:e.v.trim()})).filter(r => r.length);
+  const cond = rows.length ? LD.fromRows(rows) : {t:'true'};
+  const t = $('rbOutT').value, tag = $('rbOutTag').value.trim();
+  if (!tag) return null;
+  if (!OUT_FB.has(t)) return {cond, out: {t, tag}};
+  const params = [];
+  const p1 = $('rbP1').value.trim().replace(/^(PT|PV)\s*:\s*/i, ''), p2 = $('rbP2').value.trim().replace(/^(R|LD)\s*:\s*/i, '');
+  if (['TON', 'TOF', 'TP'].includes(t)) params.push(`PT := ${p1 || 'T#1s'}`);
+  if (t === 'CTU') { if (p2) params.push(`R := ${p2}`); params.push(`PV := ${p1 || '1'}`); }
+  if (t === 'CTD') { if (p2) params.push(`LD := ${p2}`); params.push(`PV := ${p1 || '1'}`); }
+  return {cond, out: {t:'fb', type: t, inst: tag, pin: LD.MAIN_PIN[t], params}};
+}
+function previewBuilder(){
+  const r = builderRung();
+  if (!r) { $('rbLd').innerHTML = ''; $('rbST').textContent = M('(* اكتب اسم المخرج *)', '(* type the output name *)'); return; }
+  $('rbST').textContent = LD.toST(r);
+  const view = LD.render([r], {labels: LDL});
+  $('rbLd').innerHTML = view.svg;
+}
+/* new names used by a rung are declared for the visitor: process I/O in its own section,
+   blocks with their type, anything else as a BOOL marker */
+function declareFor(r, text){
+  let prog; try { prog = parse(text); } catch (e) { prog = null; }
+  const have = prog ? prog.decls : new Map();
+  const want = new Map();
+  const need = (name, type, cls) => { const u = name.toUpperCase(); if (!/^[A-Za-z_]\w*$/.test(name) || have.has(u) || want.has(u)) return; want.set(u, {name, type, cls}); };
+  const ioCls = n => sim.in[Object.keys(sim.in).find(k => k.toUpperCase() === n.toUpperCase())] ? 'in' : sim.out.some(k => k.toUpperCase() === n.toUpperCase()) ? 'out' : 'var';
+  const ioName = n => [...Object.keys(sim.in), ...sim.out].find(k => k.toUpperCase() === n.toUpperCase()) || n;
+  const ioType = n => sim.in[ioName(n)] || 'BOOL';
+  const walk = n => { if (n.t === 'ser' || n.t === 'par') n.items.forEach(walk); else if (n.t === 'no' || n.t === 'nc') { const base = n.tag.split('.')[0]; if (!n.tag.includes('.')) need(ioName(base), ioType(base), ioCls(base)); } };
+  walk(r.cond);
+  if (r.out.t === 'fb') need(r.out.inst, r.out.type, 'var');
+  else need(ioName(r.out.tag), ioType(r.out.tag), ioCls(r.out.tag));
+  if (r.out.t === 'fb') for (const p of r.out.params) { const v = p.split(' := ')[1]; if (/^[A-Za-z_]\w*$/.test(v) && !/^(TRUE|FALSE)$/i.test(v)) need(ioName(v), ioType(v), ioCls(v)); }
+  if (!want.size) return text;
+  const sec = {in: 'VAR_INPUT', out: 'VAR_OUTPUT', var: 'VAR'};
+  let block = '';
+  for (const cls of ['in', 'out', 'var']) {
+    const ds = [...want.values()].filter(d => d.cls === cls); if (!ds.length) continue;
+    block += `${sec[cls]}\n${ds.map(d => `  ${d.name} : ${d.type};`).join('\n')}\nEND_VAR\n`;
+  }
+  const lines = text.split('\n');
+  let at = -1;
+  lines.forEach((l, i) => { if (/^\s*END_VAR\b/i.test(l)) at = i; });
+  if (at < 0) lines.forEach((l, i) => { if (at < 0 && /^\s*PROGRAM\b/i.test(l)) at = i; });
+  lines.splice(at + 1, 0, ...block.trimEnd().split('\n'));
+  return lines.join('\n');
+}
+function saveBuilder(){
+  const r = builderRung();
+  if (!r) { log('e', 'LD ✕', M('اكتب اسم المخرج أولاً', 'type the output name first')); return; }
+  const stText = LD.toST(r);
+  const lines = src.value.split('\n');
+  if (rb.edit >= 0) {
+    const [a, b] = stmtRange(rb.edit);
+    lines.splice(a - 1, b - a + 1, ...stText.split('\n'));
+  } else {
+    let end = lines.length;
+    for (let k = lines.length - 1; k >= 0; k--) if (/^\s*END_PROGRAM\b/i.test(lines[k])) { end = k; break; }
+    while (end > 0 && !lines[end - 1].trim()) end--;
+    lines.splice(end, 0, '', stText);
+  }
+  const text = declareFor(r, lines.join('\n'));
+  setSource(text);
+  $('rb').hidden = true; rb = null;
+  if (compile()) log('s', 'LD → ST', M('أُضيف السطر وكُتب بلغة ST في المحرر', 'rung added and written as ST in the editor'));
+}
+$('rbAddRow').onclick = () => { rb.rows.push([{k:'no', v:''}]); drawBuilder(); };
+$('rbOutT').onchange = drawBuilder;
+['rbOutTag', 'rbP1', 'rbP2'].forEach(id => $(id).addEventListener('input', previewBuilder));
+$('rbSave').onclick = saveBuilder;
+$('rbCancel').onclick = () => { $('rb').hidden = true; rb = null; };
+$('rbDel').onclick = () => {
+  const [a, b] = stmtRange(rb.edit);
+  const lines = src.value.split('\n');
+  let top = a - 1;
+  while (top > 0 && /^\s*\(\*.*\*\)\s*$/.test(lines[top - 1])) top--;   // its heading comment goes with it
+  lines.splice(top, b - top);
+  setSource(lines.join('\n'));
+  $('rb').hidden = true; rb = null; compile();
+  log('i', 'LD DELETE', M('حُذف السطر من البرنامج', 'rung removed from the program'));
+};
+$('bAddRung').onclick = () => openBuilder();
+$('bNewLd').onclick = () => {
+  stop(true); setLeds('stop'); vm = null; watchKey = '';
+  const ins = Object.entries(sim.in).map(([k, t]) => `  ${k} : ${t};`).join('\n');
+  const outs = sim.out.map(k => `  ${k} : BOOL;`).join('\n');
+  setSource(`PROGRAM LadderProgram\nVAR_INPUT\n${ins}\nEND_VAR\nVAR_OUTPUT\n${outs}\nEND_VAR\n\n(* ${M('ابنِ أسطر Ladder في الأسفل، وستظهر هنا بلغة ST', 'Build ladder rungs below and they appear here as ST')} *)\n\nEND_PROGRAM`);
+  compile(); openBuilder();
+};
+
+/* =================== WATCH =================== */
+const watch = $('watch');
+const fmt = (type, v) => type === 'BOOL' ? (v ? 'TRUE' : 'FALSE') : type === 'TIME' ? timeLit(Math.round(v)) : type === 'REAL' ? Number(v).toFixed(2) : String(v);
+let watchKey = '';
+function renderWatch(){
+  if (!vm) { if (watchKey !== '-') { watch.innerHTML = M('<tr><td colspan="4" style="color:var(--mute)">اضغط «تحميل وتشغيل» لعرض المتغيرات</td></tr>', '<tr><td colspan="4" style="color:var(--mute)">Press “Download &amp; run” to see the variables</td></tr>'); watchKey = '-'; } return; }
+  const rows = [];
+  for (const [k, d] of vm.prog.decls) {
+    if (d.fb) {
+      const f = vm.mem[k];
+      for (const m of FB_MEMBERS[d.type]) { const t = FB_TYPES_IN[m] || (m === 'ET' ? 'TIME' : m === 'CV' ? 'INT' : 'BOOL'); rows.push([`${d.name}.${m}`, t, d.type, f[m], null]); }
+    } else rows.push([d.name, d.type, d.cls.toUpperCase(), vm.mem[k], d.type === 'BOOL' ? k : null]);
+  }
+  const key = rows.map(r => r[0]).join('|');
+  if (key !== watchKey) {
+    watch.innerHTML = rows.map((r, i) => `<tr><td class="n">${escH(r[0])}</td><td class="cls">${r[1]}</td><td class="cls">${r[2]}</td><td class="v" data-i="${i}" ${r[4] ? `data-k="${r[4]}" tabindex="0" role="button"` : ''}></td></tr>`).join('');
+    watchKey = key;
+  }
+  const cells = watch.querySelectorAll('td.v');
+  rows.forEach((r, i) => {
+    const c = cells[i]; const txt = fmt(r[1], r[3]);
+    if (c.textContent !== txt) c.textContent = txt;
+    c.className = 'v' + (r[1] === 'BOOL' ? (r[3] ? ' b1' : ' b0') : '') + (r[4] ? ' click' : '');
+  });
+}
+watch.addEventListener('click', e => {
+  const c = e.target.closest('td[data-k]'); if (!c || !vm) return;
+  const k = c.dataset.k; vm.mem[k] = !vm.mem[k];
+  log('i', `FORCE ${vm.prog.decls.get(k).name} := ${vm.mem[k] ? 'TRUE' : 'FALSE'}`, M(`فرض لمرة واحدة، والبرنامج قد يعيد كتابته في المسح التالي`, `forced once; the program may overwrite it on the next scan`));
+  renderWatch();
+});
+watch.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.k) { e.preventDefault(); e.target.click(); } });
+
+/* =================== MIMIC + TREND =================== */
+const tc = $('trend'), tx = tc.getContext('2d');
+let lastHist = 0;
+function draw(now){
+  sim.draw(ps, io, now, mq);
+  const tr = sim.trend(ps);
+  if (tr) {
+    if (now - lastHist > 100) { history.push([tr.v, Object.values(io).some(Boolean)]); if (history.length > 300) history.shift(); lastHist = now; }
+    const W = tc.width, H = tc.height; tx.clearRect(0, 0, W, H);
+    tx.strokeStyle = '#1A2027'; tx.lineWidth = 1;
+    for (const g of [...tr.band, 50]) { const y = H - 8 - (H - 16) * g / 100; tx.beginPath(); tx.moveTo(0, y); tx.lineTo(W, y); tx.stroke(); }
+    const step = W / 300;
+    tx.beginPath(); tx.strokeStyle = '#8FE3FF'; tx.lineWidth = 2; // the live value: cyan, as on the rest of the site
+    history.forEach((p, i) => { const x = W - (history.length - i) * step, y = H - 8 - (H - 16) * Math.max(0, Math.min(100, p[0])) / 100; i ? tx.lineTo(x, y) : tx.moveTo(x, y); });
+    tx.stroke();
+    tx.fillStyle = '#7F8B97'; tx.font = '20px IBM Plex Mono, monospace'; tx.fillText(`${tr.label} · 30s`, 10, 24);
+  }
+  if (ld) ld.update($('ld'), memNow());
+  renderWatch();
+  requestAnimationFrame(draw);
+}
+
+/* =================== BOOT =================== */
+const simSel = $('sim'), exSel = $('ex');
+simSel.innerHTML = SIMS.map(s => `<option value="${s.id}">${escH(M(s.name[0], s.name[1]))}</option>`).join('');
+const fillExamples = id => { exSel.innerHTML = EXAMPLES.map((e, i) => e.sim === id ? `<option value="${i}">${escH(M(e.name[0], e.name[1]))}</option>` : '').join(''); };
+const loadExample = i => { stop(true); setLeds('stop'); vm = null; watchKey = ''; setSource(L(EXAMPLES[i].code)); const p = compile(); if (p) mountSim(simFor(p)); log('i', 'LOAD EXAMPLE', M(EXAMPLES[i].name[0], EXAMPLES[i].name[1])); };
+simSel.onchange = () => { fillExamples(simSel.value); loadExample(+exSel.value); };
+exSel.onchange = () => loadExample(+exSel.value);
+let saved = null; try { saved = localStorage.getItem('hfa-st-lab'); } catch (e) {}
+fillExamples('tank');
+src.value = HANDED || saved || L(EXAMPLES[0].code);
+paint();
+const first = compile();
+mountSim(first ? simFor(first) : SIMS[0]);
+fillExamples(sim.id);
+log('i', 'READY', M('جاهز. اضغط «تحميل وتشغيل» ثم استخدم أزرار العملية', 'Ready. Press “Download & run”, then use the process controls'));
+start();
+requestAnimationFrame(draw);
+
+/* tell the page that embeds the lab how tall it is, so it never needs its own scrollbar */
+if (window.parent !== window && 'ResizeObserver' in window) {
+  let lastH = 0;
+  new ResizeObserver(() => { const h = Math.ceil(document.documentElement.scrollHeight); if (Math.abs(h - lastH) > 4) { lastH = h; window.parent.postMessage({type: 'hfa-lab-height', h}, '*'); } }).observe(document.body);
+}
+window.__stlab = {parse, makeVM, toSCL, get sim(){ return sim; }, get ps(){ return ps; }, io, get vm(){ return vm; }, get ladder(){ return ldRungs; }};
+})();
+</script>
+</body></html>

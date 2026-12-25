@@ -1,0 +1,14 @@
+{
+  "name": "st-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser PLC simulator for IEC 61131-3 Structured Text, with a live ladder view and Siemens SCL export",
+  "license": "MIT",
+  "author": "Hussein Fadhel Al-Ali (https://husseinfadhel.com)",
+  "homepage": "https://husseinfadhel.com/en/workshop/st-lab",
+  "repository": { "type": "git", "url": "git+https://github.com/husseinfadhelx/st-lab.git" },
+  "type": "module",
+  "exports": "./interpreter.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
